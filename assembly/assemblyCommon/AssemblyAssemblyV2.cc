@@ -202,26 +202,35 @@ void AssemblyAssemblyV2::ScanMaPSAID_start()
         options << QString("QPT_%1").arg(MaPSA_ID);
         options << QString("HPK_%1").arg(MaPSA_ID);
       }
+      int N_parts_found = 0;
       for (const QString &option : options) {
         NQLog("AssemblyAssemblyV2", NQLog::Message) << "Checking if " << option << "exists in the DB.";
         if (database_->is_component_available(option, "MaPSA")) {
             MaPSA_ID_ = option;
-            emit MaPSA_ID_updated(option);
-            emit ScanMaPSAID_finished();
-          return;
+            N_parts_found++;
         }
       }
-      //If none of the options worked, then the name is not correct
-      QMessageBox msgBox;
-      msgBox.setWindowTitle(tr("Warning - MaPSA ID"));
-      if(MaPSA_ID==raw_MaPSA_ID){
-        msgBox.setText(QString("MapPSA ID option: %1 is not found at the database. Please contact the experts or register MaPSA manually by yourself.").arg(options[0]));
+      if (N_parts_found==1){
+        emit MaPSA_ID_updated(MaPSA_ID_);
+        emit ScanMaPSAID_finished();
+        return;
       }else{
-        msgBox.setText(QString("MapPSA ID options: %1 or %2 are not found at the database. Please contact the experts or register MaPSA manually by yourself.").arg(options[0]).arg(options[1]));
+        //If none of the options worked, then the name is not correct
+        QMessageBox msgBox;
+        msgBox.setWindowTitle(tr("Warning - MaPSA ID"));
+        if(MaPSA_ID==raw_MaPSA_ID){
+          msgBox.setText(QString("MapPSA ID option: %1 is not found at the database. Please contact the experts or register MaPSA manually by yourself.").arg(options[0]));
+        }else if (N_parts_found == 0){
+          msgBox.setText(QString("MapPSA ID options: %1 or %2 are not found at the database. Please contact the experts or register MaPSA manually by yourself.").arg(options[0]).arg(options[1]));
+        }else if (N_parts_found == 2){
+          msgBox.setText(QString("Fatal: Both MapPSA ID options: %1 and %2 are found at the database. Please contact the experts!").arg(options[0]).arg(options[1]));
+        }else{
+          msgBox.setText(QString("Unexpected error! Please check the logs."));
+        }
+        msgBox.setStandardButtons(QMessageBox::Ok);
+        msgBox.exec();
+        emit ScanMaPSAID_aborted();
       }
-      msgBox.setStandardButtons(QMessageBox::Ok);
-      msgBox.exec();
-      emit ScanMaPSAID_aborted();
     }
     }
 
