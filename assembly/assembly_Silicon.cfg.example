@@ -1,6 +1,9 @@
 LogLevel_stdout                                1
 LogLevel_logfile                               1
 
+Database_URL  #PLACEHOLDER
+Database_Token  #PLACEHOLDER
+
 ## LANG Motion Stage
 LStepExpressDevice                             /dev/ttyUSB*     # port path (accepts wildcard "*" in file basename)
 LStepExpressDevice_ver                         "PE43 1.00.01"   # LANG Version
@@ -38,7 +41,7 @@ camera_exposure_time 			       84.58
 assembly_sequence                              2
 
 # define assembly center: FNAL || BROWN || DESY
-assembly_center 			       FNAL
+assembly_center 			       DESY
 
 # AssemblyParameters (format: path relative to directory where binary is executed)
 AssemblyParameters_file_path                   assembly/assembly/parameters/Silicon.cfg
