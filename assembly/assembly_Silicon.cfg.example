@@ -1,6 +1,9 @@
 LogLevel_stdout                                1
 LogLevel_logfile                               1
 
+Database_URL  #PLACEHOLDER
+Database_Token  #PLACEHOLDER
+
 ## LANG Motion Stage
 LStepExpressDevice                             /dev/ttyUSB*     # port path (accepts wildcard "*" in file basename)
 LStepExpressDevice_ver                         "PE43 1.00.01"   # LANG Version
@@ -30,7 +33,7 @@ startup_motion_stage                           1
 
 # switch ON camera automatically (bool)
 startup_camera                                 1
-camera_ID 				       10
+camera_ID 				       1
 camera_config_interval 			       10
 camera_exposure_time 			       84.58
 
