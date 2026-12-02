@@ -354,12 +354,17 @@ bool DatabaseDESY::PSs_to_MaPSA(QString module_name, QString glue_name, QString 
     return true;
 }
 
-QJsonObject DatabaseDESY::post(QNetworkRequest request, QJsonObject json_object)
+QJsonObject DatabaseDESY::post(QNetworkRequest request, QJsonObject json_object, bool is_patch)
 {
     QJsonDocument json_doc(json_object);
     QByteArray bytedata = json_doc.toJson();
 
-    QNetworkReply *reply = network_access_mgr_->post(request, bytedata);
+    QNetworkReply *reply;
+    if(is_patch) {
+        reply = network_access_mgr_->sendCustomRequest(request, "PATCH", bytedata);
+    } else {
+        reply = network_access_mgr_->post(request, bytedata);
+    }
 
     QEventLoop loop;
     connect(reply, SIGNAL(finished()), &loop, SLOT(quit()));

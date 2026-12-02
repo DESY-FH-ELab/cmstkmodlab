@@ -38,7 +38,7 @@ class DatabaseDESY : public VDatabase
 
   protected:
 
-      QJsonObject post(QNetworkRequest request, QJsonObject json_object);
+      QJsonObject post(QNetworkRequest request, QJsonObject json_object, bool is_patch=false);
       QJsonObject get(QNetworkRequest request);
 
       int get_next_task(QString module_name, QString task_name);
