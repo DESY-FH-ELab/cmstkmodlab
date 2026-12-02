@@ -237,7 +237,7 @@ bool DatabaseDESY::MaPSA_to_BP(QString module_name, QString MaPSA_name, QString 
     return true;
 }
 
-bool DatabaseDESY::PSs_to_spacers(QString module_name, QString PSs_name, QString glue_name, QString comment)
+bool DatabaseDESY::PSs_to_spacers(QString module_name, QString PSs_name, QString glue_name, QString spacer_thickness, QString comment)
 {
     if(!module_name_.isEmpty() && module_name != module_name_){
       error_message("Could not perform step \"Take PSs\": Module ID has changed since the beginning of the assembly procesure: "
