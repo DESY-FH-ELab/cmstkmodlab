@@ -627,6 +627,73 @@ int DatabaseDESY::get_processID_from_name(QString module_name)
     }
 }
 
+QJsonObject DatabaseDESY::get_part_json(QString part_name, QString structure_name)
+{
+    QUrl url_getid = base_url_;
+    url_getid.setPath("/api/part/");
+
+    if(structure_name.isEmpty())
+    {
+        url_getid.setQuery(QString("name=%1").arg(part_name));
+    } else {
+        url_getid.setQuery(QString("name=%1&structure__name=%2").arg(part_name).arg(structure_name));
+    }
+
+    auto request_getid = base_request_;
+    request_getid.setUrl(url_getid);
+
+    try{
+        auto reply_data = this->get(request_getid);
+
+        NQLog("DatabaseDESY", NQLog::Message) << "Full JSON part object: " << QString::fromUtf8(QJsonDocument(reply_data).toJson(QJsonDocument::Compact));
+
+        auto n_parts = reply_data.value("count").toInt();
+        if(n_parts == 0)
+        {
+            throw PartDoesNotExistException(part_name, structure_name);
+        } else if(n_parts > 1){
+            throw BadResultException(QString("\"get_part_json\" received unexpected result for part %1. Number of matching parts in DB: %2").arg(part_name).arg(n_parts));
+        }
+
+        auto results_object = reply_data.value("results").toArray().at(0).toObject();
+
+        return results_object;
+    } catch(BadReplyException bre){
+        NQLog("DatabaseDESY", NQLog::Fatal) << "\"get_part_json\": " << bre.what();
+        throw BadResultException(QString("\"get_part_json\" failed get json data from part %1 - received bad reply from DB.").arg(part_name));
+    } catch(PartDoesNotExistException pdnee){
+        NQLog("DatabaseDESY", NQLog::Message) << "\"get_part_json\": " << pdnee.what();
+    }
+}
+
+void DatabaseDESY::patch_part(int part_dbid, QString property_name, QJsonObject patched_value)
+{
+    // Register Module
+    QUrl url_patch = base_url_;
+    url_patch.setPath(QString("/api/part/%1/").arg(part_dbid));
+
+    auto request_patch = base_request_;
+    request_patch.setUrl(url_patch);
+
+    QJsonObject data_patch;
+    data_patch[property_name] = patched_value;
+
+    try{
+        auto reply_data_register = this->post(request_patch, data_patch, true);
+
+        if(reply_data_register.isEmpty()){
+            error_message("Did not receive expected data structure (register module).");
+            return;
+        }
+
+        NQLog("DatabaseDESY", NQLog::Message) << "Patched part with ID " << module_dbid_;
+
+    } catch(BadReplyException bre){
+        error_message("\"patch_part\" (registering): " + QString::fromUtf8(bre.what()));
+        return;
+    }
+}
+
 int DatabaseDESY::validate_glue_mixture(QString glue_name)
 {
     auto glue_name_split = glue_name.split('_');
