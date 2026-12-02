@@ -308,6 +308,35 @@ bool DatabaseDESY::PSs_to_spacers(QString module_name, QString PSs_name, QString
         return false;
     }
 
+    try{
+        // // Add spacer thickness info to module
+        // First fetch the gradeinfo value of the module
+        auto full_json = get_part_json(module_name_ ,"PS_module");
+        NQLog("DatabaseDESY", NQLog::Message) << "Full JSON object: " << QString::fromUtf8(QJsonDocument(full_json).toJson(QJsonDocument::Compact));
+        if(!full_json.contains("gradeinfo")) {
+            error_message("Module Information is incomplete. Cannot add spacer thickness information in database. Please continue, but consult an expert.");
+            return true;
+        }
+
+        auto gradeinfo_json = full_json.value("gradeinfo").toObject();
+        NQLog("DatabaseDESY", NQLog::Message) << "Full JSON gradeinfo object before: " << QString::fromUtf8(QJsonDocument(gradeinfo_json).toJson(QJsonDocument::Compact));
+
+        if(gradeinfo_json.contains("spacer_thickness")) {
+            error_message("Spacer thickness is already set to module. This will not be overwritten. Please continue, but consult an expert.");
+            return true;
+        }
+
+        // Now insert the spacer tickness and patch upstream part information
+
+        gradeinfo_json.insert("spacer_thickness", QJsonValue(spacer_thickness.toDouble()));
+
+        NQLog("DatabaseDESY", NQLog::Message) << "Full JSON gradeinfo object after: " << QString::fromUtf8(QJsonDocument(gradeinfo_json).toJson(QJsonDocument::Compact));
+
+        patch_part(full_json.value("id").toInt(), "gradeinfo", gradeinfo_json);
+    } catch(...) {
+        error_message("Could not perform step \"Glue PSs to Spacers\": Adding spacer thickness info to module did not work.");
+    }
+
     return true;
 }
 
