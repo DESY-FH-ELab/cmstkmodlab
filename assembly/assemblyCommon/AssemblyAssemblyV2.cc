@@ -571,17 +571,20 @@ void AssemblyAssemblyV2::PushStep2ToDB_start()
         emit PushStep2ToDB_aborted();
         return;
       case QDialog::Accepted:
-        NQLog("AssemblyAssemblyV2", NQLog::Spam) << "PushStep2ToDB_start: "
-           << QString("Push the following information to database:\n\tModule:\t\t%1\n\tPSS:\t\t%2\n\tGlue:\t\t%3\n\tComment:\t%4").arg(Module_ID_).arg(PSS_ID_).arg(Glue2_ID_).arg(comment_lin->toPlainText()).toStdString();
-
-        if(!(database_->PSs_to_spacers(Module_ID_, PSS_ID_, Glue2_ID_, comment_lin->toPlainText())))
         {
-            NQLog("AssemblyAssemblyV2", NQLog::Spam) << "PushStep2ToDB_start: Something went wrong.";
-            emit PushStep2ToDB_aborted();
-            return;
-        }
+            auto spacer_thickness = QString::number(config_->getValue<double>("parameters", "Thickness_Spacer"));
+            NQLog("AssemblyAssemblyV2", NQLog::Spam) << "PushStep2ToDB_start: "
+                << QString("Push the following information to database:\n\tModule:\t\t%1\n\tPSS:\t\t%2\n\tGlue:\t\t%3\n\tSpacer Thickness:\t\t%4\n\tComment:\t%5").arg(Module_ID_).arg(PSS_ID_).arg(Glue2_ID_).arg(spacer_thickness).arg(comment_lin->toPlainText()).toStdString();
 
-        emit PushStep2ToDB_finished();
+            if(!(database_->PSs_to_spacers(Module_ID_, PSS_ID_, Glue2_ID_, spacer_thickness, comment_lin->toPlainText())))
+            {
+                NQLog("AssemblyAssemblyV2", NQLog::Spam) << "PushStep2ToDB_start: Something went wrong.";
+                emit PushStep2ToDB_aborted();
+                return;
+            }
+
+            emit PushStep2ToDB_finished();
+        }
         break;
       default:
         emit PushStep2ToDB_aborted();
