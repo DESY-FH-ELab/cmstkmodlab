@@ -332,7 +332,7 @@ string EOS550DFake::renderPicture(bool preview)
   // Set somewhat sensible focal length
   exifData["Exif.Photo.FocalLength"] = Exiv2::Rational(17,1);
 
-  Exiv2::Image::AutoPtr imageFile = Exiv2::ImageFactory::open(fileName);
+  Exiv2::Image::UniquePtr imageFile = Exiv2::ImageFactory::open(fileName);
   if (imageFile.get() != 0) {
     imageFile->setExifData(exifData);
     imageFile->writeMetadata();
