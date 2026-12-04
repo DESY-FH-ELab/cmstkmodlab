@@ -44,7 +44,7 @@ bool DatabaseDummy::MaPSA_to_BP(QString module_name, QString MaPSA_name, QString
     return true;
 }
 
-bool DatabaseDummy::PSs_to_spacers(QString module_name, QString PSs_name, QString glue_name, QString comment)
+bool DatabaseDummy::PSs_to_spacers(QString module_name, QString PSs_name, QString glue_name, QString spacer_thickness, QString comment)
 {
     return false;
 }

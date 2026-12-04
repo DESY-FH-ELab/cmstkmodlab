@@ -30,7 +30,7 @@ class DatabaseDESY : public VDatabase
       bool validate_module_ID(QString);
       bool register_module_name(QString, QString);
       bool MaPSA_to_BP(QString, QString, QString, QString, QString="");
-      bool PSs_to_spacers(QString, QString, QString, QString="");
+      bool PSs_to_spacers(QString, QString, QString, QString, QString="");
       bool PSs_to_MaPSA(QString, QString, QString);
       bool PSs_to_MaPSA(QString, QString, QString, QString, QString) { return false; };
 
@@ -38,7 +38,7 @@ class DatabaseDESY : public VDatabase
 
   protected:
 
-      QJsonObject post(QNetworkRequest request, QJsonObject json_object);
+      QJsonObject post(QNetworkRequest request, QJsonObject json_object, bool is_patch=false);
       QJsonObject get(QNetworkRequest request);
 
       int get_next_task(QString module_name, QString task_name);
@@ -46,6 +46,8 @@ class DatabaseDESY : public VDatabase
       void perform_task(int task_id, QJsonObject data);
       int get_ID_from_name(QString part_name, QString structure_name="");
       int get_processID_from_name(QString module_name);
+      QJsonObject get_part_json(QString part_name, QString structure_name="");
+      void patch_part(int part_dbid, QString property_name, QJsonObject patched_value);
       int validate_glue_mixture(QString glue_name);
 
       void error_message(QString message);
