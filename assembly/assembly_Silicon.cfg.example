@@ -33,7 +33,7 @@ startup_motion_stage                           1
 
 # switch ON camera automatically (bool)
 startup_camera                                 1
-camera_ID 				       1
+camera_ID 				       10
 camera_config_interval 			       10
 camera_exposure_time 			       84.58
 
