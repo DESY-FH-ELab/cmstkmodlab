@@ -28,7 +28,7 @@ class DatabaseBrown : public VDatabase
       bool validate_module_ID(QString) { return true; };
       bool register_module_name(QString, QString);
       bool MaPSA_to_BP(QString, QString, QString, QString="", QString="");
-      bool PSs_to_spacers(QString, QString, QString="", QString="");
+      bool PSs_to_spacers(QString, QString, QString="", QString="", QString="");
       bool PSs_to_MaPSA(QString, QString, QString, QString="", QString="");
       bool PSs_to_MaPSA(QString, QString, QString) { return false; };
 
