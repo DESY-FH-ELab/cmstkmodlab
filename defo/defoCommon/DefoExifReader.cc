@@ -30,7 +30,7 @@ bool DefoExifReader::read()
 {
   try {
 
-    Exiv2::Image::AutoPtr image = Exiv2::ImageFactory::open(filename_.toStdString().c_str());
+    Exiv2::Image::UniquePtr image = Exiv2::ImageFactory::open(filename_.toStdString().c_str());
 
     image->readMetadata();
 
