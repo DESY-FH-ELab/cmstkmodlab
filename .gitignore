@@ -15,6 +15,7 @@ tkmodlabenv.sh
 .cproject
 .project
 share/assembly/*png
+assembly/*.cfg
 *~
 html/
 .DS_Store
